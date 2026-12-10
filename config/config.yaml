@@ -1,0 +1,77 @@
+REFS:
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurAsmSpotCheck/results/final/daur_genome.fa
+  #daur_pctg: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/assembly/hifiasm/daur/asm.hic.p_ctg.fasta
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurAsmSpotCheck/results/final/dtri_genome.fa
+  #daur_mahek: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/resources/GCA_051940825.1_ASM5194082v1_genomic.fna
+
+TES:
+  daur: ../DtriDaurTransposons2/results/earlgrey-renamed/daur_denovo.no_rrna_trna_no_satellite.fasta
+  #daur_mahek: ../DtriDaurTransposons2/results/earlgrey-renamed/daur_denovo.no_rrna_trna_no_satellite.fasta
+  dtri: ../DtriDaurTransposons2/results/earlgrey-renamed/dtri_denovo.no_rrna_trna_no_satellite.fasta
+
+TANDEM:
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurSatellite/results/trf/daur.trf.bed3
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurSatellite/results/trf/dtri.trf.bed3
+
+READSETS:
+  daur_male_hifi: [../DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/hifi/daur.keepers.filt.fastq.gz]
+  dtri_male_hifi: [../DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/hifi/dtri.keepers.filt.fastq.gz]
+  daur_female_ont: [../../resources/auraria_both_runs.fastq]
+  dtri_female_ont: [../../resources/SRR11780659_1.fastq.gz]
+  dtri_male_ul: [../../resources/dtri_males_ultralong_run1_110123.bam.fastq.gz, ../resources/dtri_males_ultralong_run2_110123.bam.fastq.gz,../resources/dtri_males_ultralong_run3_121923.bam.fastq.gz] 
+
+
+ANALYSES:
+  daur_hifi:
+    readset: daur_male_hifi
+    ref: daur
+    mm2_args: "-x map-hifi --score-N=0"
+    lcd_args: "--hifi --min-mapq 10"
+    snf2_args: "--mapq 10"
+  daur_fem_ont:
+    readset: daur_female_ont
+    ref: daur
+    mm2_args: "-x map-ont --score-N=0"
+    lcd_args: "--ont --min-mapq 10"
+    snf2_args: "--mapq 10"
+
+  # daur_pctg_hifi:
+  #   readset: daur_male_hifi
+  #   ref: daur_pctg
+  #   mm2_args: "-x map-hifi --score-N=0"
+  #   lcd_args: "--hifi --min-mapq 10"
+  #   snf2_args: "--mapq 10"
+  # daur_pctg_fem_ont:
+  #   readset: daur_female_ont
+  #   ref: daur_pctg
+  #   mm2_args: "-x map-ont --score-N=0"
+  #   lcd_args: "--ont --min-mapq 10"
+  #   snf2_args: "--mapq 10"
+
+  # daur_hifi_v_mahek:
+  #   readset: daur_male_hifi
+  #   ref: daur_mahek
+  #   mm2_args: "-x map-hifi --score-N=0"
+  #   lcd_args: "--hifi --min-mapq 10"
+  #   snf2_args: "--mapq 10"
+  # daur_fem_ont_v_mahek:
+  #   readset: daur_female_ont
+  #   ref: daur_mahek
+  #   mm2_args: "-x map-ont --score-N=0"
+  #   lcd_args: "--ont --min-mapq 10"
+  #   snf2_args: "--mapq 10"
+
+  dtri_hifi:
+    readset: dtri_male_hifi
+    ref: dtri
+    mm2_args: "-x map-hifi --score-N=0"
+    lcd_args: "--hifi --min-mapq 10"
+    snf2_args: "--mapq 10"
+  dtri_fem_ont:
+    readset: dtri_female_ont
+    ref: dtri
+    mm2_args: "-x map-ont --score-N=0"
+    lcd_args: "--ont --min-mapq 10"
+    snf2_args: "--mapq 10"
+
+VARIATION_ANALYSES: ["daur_hifi","daur_fem_ont","dtri_hifi","dtri_fem_ont"]

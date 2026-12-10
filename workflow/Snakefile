@@ -1,0 +1,18 @@
+configfile: "config/config.yaml"
+
+include: "rules/minimap2.smk"
+include: "rules/longcalld.smk"
+include: "rules/sniffles2.smk"
+include: "rules/segdup.smk"
+include: "rules/deeptools.smk"
+
+VARIATION_ANALYSES = config.get("VARIATION_ANALYSES")
+
+rule all:
+    input:
+        collect(rules.minimap2.output.bam,analysis=config.get("ANALYSES")),
+        collect(rules.longcalld.output.vcf,analysis=VARIATION_ANALYSES),
+        collect(rules.sniffles2.output.vcf,analysis=VARIATION_ANALYSES),
+        collect(rules.mosdepth.output,analysis=VARIATION_ANALYSES),
+        collect(rules.call_possible_collapsed_segdups.output,analysis=VARIATION_ANALYSES),
+        collect(rules.bamcoverage.output,analysis=VARIATION_ANALYSES),

@@ -1,0 +1,20 @@
+[workspace]
+channels = ["conda-forge", "bioconda"]
+name = "DtriDaurLongReadVariation"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+snakemake = "==9.26.0"
+snakemake-executor-plugin-slurm = "*"
+minimap2 = "==2.31.0"
+samtools = "==1.24"
+seqkit = "==2.13.0"
+deeptools = ">=3.5.6,<4"
+longcalld = ">=0.0.11,<0.0.12"
+sniffles = ">=2.8.0,<3"
+mosdepth = "==0.3.14"
+r-tidyverse = "==2.0.0"
+bioconductor-plyranges = "==1.30.1"
